@@ -4,13 +4,13 @@ TO_TIMESTAMP(STARTED_AT) AS STARTED_AT,
 DATE(TO_TIMESTAMP(STARTED_AT)) AS DATE_STARTED_AT,
 HOUR(TO_TIMESTAMP(STARTED_AT)) AS HOUR_STARTED_AT,
 
-{{day_type('STARTED_AT')}} as AS DAY_TIME,
-
+{{day_type('STARTED_AT')}} as DAY_TYPE,
 {{get_season('STARTED_AT')}} as STATION_OF_YEAR
 
 FROM
 {{ source('demo', 'bike') }}
 where STARTED_AT != 'started_at'
+limit 10
 )
 
 SELECT * FROM CTE
